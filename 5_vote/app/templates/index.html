@@ -1,0 +1,139 @@
+{% extends "layout.html" %}
+
+{% block title %}Trang chủ - VoteMaster{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="hero-section">
+        <h1><i class="bi bi-star-fill"></i> Bình chọn sản phẩm</h1>
+        <p>Hãy bình chọn cho sản phẩm bạn yêu thích và chia sẻ cảm nhận của mình!</p>
+    </div>
+
+    <div class="row g-4">
+        {% if result_vote %}
+            {% for item in result_vote %}
+            {% set product = item.product %}
+            <div class="col-md-6 col-lg-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <h5 class="product-name">
+                            <i class="bi bi-box-seam" style="color: var(--primary);"></i>
+                            {{ product.name }}
+                        </h5>
+                        <span class="vote-count">
+                            <i class="bi bi-hand-thumbs-up-fill"></i> {{ product.votes|length }}
+                        </span>
+                    </div>
+
+                    {% if product.votes %}
+                    <ul class="description-list">
+                        {% for vote in product.votes|sort(attribute='id', reverse=True) %}
+                            {% if loop.index <= 3 %}
+                            <li><i class="bi bi-chat-right-text"></i> {{ vote.description }} <small class="text-muted ms-auto">- {{ vote.user.username }}</small></li>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if product.votes|length > 3 %}
+                        <li><i class="bi bi-plus-circle"></i> +{{ product.votes|length - 3 }} bình luận khác</li>
+                        {% endif %}
+                    </ul>
+                    {% else %}
+                    <p class="no-votes">
+                        <i class="bi bi-chat-dots"></i> Hãy là người đầu tiên bình chọn!
+                    </p>
+                    {% endif %}
+
+                    <div class="action-buttons">
+                        {% set ns = namespace(has_voted=false) %}
+                        
+                        {% if current_user.is_authenticated %}
+                            {% for vote in product.votes %}
+                                {% if vote.user_id == current_user.id %}
+                                    {% set ns.has_voted = true %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+
+                        {% if ns.has_voted %}
+                            <form method="POST" action="{{ url_for('delete_vote', id=product.id) }}" class="w-100">
+                                <button type="submit" class="btn btn-secondary-gradient btn-sm w-100 btn-delete-confirm">
+                                    <i class="bi bi-trash3"></i> Xóa bình chọn
+                                </button>
+                            </form>
+                        {% else %}
+                            <button class="btn btn-gradient btn-sm w-100" data-bs-toggle="modal" data-bs-target="#voteModal{{ product.id }}">
+                                <i class="bi bi-hand-thumbs-up"></i> Bình chọn ngay
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade modal-custom" id="voteModal{{ product.id }}" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <form method="POST" action="{{ url_for('add_vote', id=product.id) }}">
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-hand-thumbs-up" style="color: var(--primary);"></i>
+                                    Bình chọn cho "{{ product.name }}"
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label for="description{{ product.id }}" style="font-weight: 600; color: #4a4a6a;">
+                                        Chia sẻ cảm nhận của bạn
+                                    </label>
+                                    <textarea 
+                                        id="description{{ product.id }}" 
+                                        name="description" 
+                                        placeholder="Nhập mô tả bình chọn của bạn..."
+                                        required
+                                    ></textarea>
+                                    <div style="font-size: 0.75rem; color: #b0b0c8; margin-top: 6px;">
+                                        <i class="bi bi-info-circle"></i> Mỗi người chỉ được bình chọn 1 lần cho mỗi sản phẩm
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-gradient" data-bs-dismiss="modal">Hủy</button>
+                                <button type="submit" class="btn btn-gradient">
+                                    <i class="bi bi-check-circle"></i> Xác nhận
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="bi bi-box-seam"></i>
+                    <h4>Chưa có sản phẩm nào</h4>
+                    <p class="text-muted">Hãy liên hệ với quản trị viên để thêm sản phẩm mới</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Mình vẫn giữ lại script này của bạn, nhưng lưu ý trong main.js đã có logic tương tự rồi nhé.
+    document.addEventListener('DOMContentLoaded', function() {
+        const alerts = document.querySelectorAll('.alert-custom');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                alert.style.transition = 'opacity 0.5s ease';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    alert.remove();
+                }, 500);
+            }, 4000);
+        });
+    });
+</script>
+{% endblock %}

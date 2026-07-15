@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="card add-expense-card">
+        <h2>Add New Expense</h2>
+        <form action="{{ url_for('add') }}" method="POST">
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" name="description" placeholder="e.g., Groceries, Rent..." required>
+            </div>
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" name="amount" step="0.01" placeholder="0.00" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Add Expense</button>
+        </form>
+    </div>
+
+    <div class="card expenses-list-card">
+        <h2>Your Expenses</h2>
+        {% if expenses %}
+        <ul class="expense-list">
+            {% for expense in expenses %}
+            <li class="expense-item">
+                <div class="expense-info">
+                    <span class="expense-desc">{{ expense.description }}</span>
+                    {% if expense.date %}
+                    <span class="expense-date">{{ expense.date.strftime('%Y-%m-%d') }}</span>
+                    {% endif %}
+                </div>
+                <div class="expense-actions">
+                    <span class="expense-amount">${{ "{:,.0f}".format(expense.amount).replace(',', '.') }}</span>
+                    <a href="{{ url_for('delete_expense', id=expense.id) }}" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-state">No expenses found. Start adding some!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

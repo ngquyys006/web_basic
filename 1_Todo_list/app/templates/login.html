@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Todo List{% endblock %}
+
+{% block content %}
+    <h1>Login</h1>
+    <form method="POST" action="{{ url_for('login') }}" class="add-form" style="flex-direction: column;">
+        <input type="text" name="username" placeholder="Username" required style="border-radius: 5px; margin-bottom: 15px;">
+        <input type="password" name="password" placeholder="Password" required style="border-radius: 5px; margin-bottom: 15px;">
+        <button type="submit" style="border-radius: 5px;">Login</button>
+    </form>
+    <p style="text-align: center; margin-top: 15px;">Don't have an account? <a href="{{ url_for('register') }}" style="color: #3498db;">Register here</a></p>
+{% endblock %}

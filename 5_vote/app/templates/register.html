@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}Đăng ký - VoteMaster{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="icon-wrapper">
+            <i class="bi bi-person-plus"></i>
+        </div>
+        <h2>Tạo tài khoản mới</h2>
+        <p class="subtitle">Tham gia cộng đồng bình chọn ngay hôm nay</p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <div class="input-group-custom">
+                    <i class="bi bi-person"></i>
+                    <input type="text" id="username" name="username" placeholder="Chọn tên đăng nhập" required autofocus>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <div class="input-group-custom">
+                    <i class="bi bi-lock"></i>
+                    <input type="password" id="password" name="password" placeholder="Tạo mật khẩu" required>
+                </div>
+                <div class="password-hint">
+                    <i class="bi bi-info-circle"></i> Mật khẩu nên có ít nhất 6 ký tự
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-gradient btn-submit">
+                <i class="bi bi-check-circle"></i> Đăng ký
+            </button>
+        </form>
+
+        <div class="auth-link">
+            Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập ngay</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

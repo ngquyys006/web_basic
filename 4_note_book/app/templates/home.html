@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghi chú</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <h1>Ghi chú</h1>
+            <div>
+                <a href="{{ url_for('add_note') }}">+ Thêm</a>
+                <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, msg in messages %}
+                <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% if notes %}
+        <ul class="note-list">
+            {% for note in notes %}
+            <li>
+                <a href="{{ url_for('ShowContent', note_id=note.id) }}" class="title">{{ note.title }}</a>
+                <span class="time">{{ note.time }}</span>
+                <a href="{{ url_for('delete_note', note_id=note.id) }}" class="delete">Xóa</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty">Chưa có ghi chú nào</div>
+        {% endif %}
+    </div>
+</body>
+</html>

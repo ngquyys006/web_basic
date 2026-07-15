@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #6c5ce7;
+    --primary-dark: #5a4bd1;
+    --primary-light: #a29bfe;
+    --primary-bg: #f0edff;
+    --text: #1a1a2e;
+    --text-light: #636e72;
+    --text-muted: #b2bec3;
+    --border: #e8ecf1;
+    --bg-input: #f8f9fc;
+    --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    padding: 36px;
+    width: 100%;
+    max-width: 560px;
+}
+
+h1 {
+    color: var(--text);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+input, textarea {
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 15px;
+    outline: none;
+    transition: all 0.25s ease;
+    width: 100%;
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+button {
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f5;
+}
+
+.nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.nav a:hover {
+    background: var(--primary-bg);
+    text-decoration: none;
+}
+
+.links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.links a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.flash {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.flash.success {
+    background: #e8faf0;
+    color: #0a7c42;
+    border: 1px solid #b8e6cc;
+}
+
+.flash.error {
+    background: #fef0ef;
+    color: #c0392b;
+    border: 1px solid #f9d6d5;
+}
+
+.note-list {
+    list-style: none;
+    padding: 0;
+}
+
+.note-list li {
+    background: var(--bg-input);
+    border: 1px solid #eef0f5;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.25s ease;
+}
+
+.note-list li:hover {
+    background: white;
+    border-color: #d5d0f5;
+    box-shadow: 0 4px 16px rgba(108, 92, 231, 0.08);
+    transform: translateY(-1px);
+}
+
+.note-list .title {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    flex: 1;
+    font-size: 15px;
+}
+
+.note-list .title:hover {
+    color: var(--primary);
+}
+
+.note-list .time {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0 16px;
+    white-space: nowrap;
+}
+
+.note-list .delete {
+    color: #e17055;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.note-list .delete:hover {
+    background: #fef0ef;
+    text-decoration: none;
+}
+
+.note-content {
+    background: var(--bg-input);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 20px 0;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    font-size: 15px;
+    color: #2d3436;
+}
+
+.note-time {
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: right;
+    margin-top: 4px;
+}
+
+.empty {
+    text-align: center;
+    color: #b0b0b0;
+    padding: 50px 0;
+    font-size: 15px;
+}

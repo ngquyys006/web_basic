@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block title %}Quản trị - VoteMaster{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="admin-header">
+        <div>
+            <h1><i class="bi bi-shield-lock-fill"></i> Bảng điều khiển</h1>
+            <p>Quản lý tất cả sản phẩm trong hệ thống</p>
+        </div>
+        <a href="{{ url_for('add_product') }}" class="btn-add">
+            <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
+        </a>
+    </div>
+
+    <!-- Table -->
+    <div class="admin-table-wrapper">
+        {% if products %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Số lượt bình chọn</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="product-name">
+                            <i class="bi bi-box-seam" style="color: var(--primary);"></i>
+                            {{ product.name }}
+                        </td>
+                        <td>
+                            <span class="badge-vote">
+                                <i class="bi bi-hand-thumbs-up-fill"></i> {{ product.votes|length }}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <div class="d-flex justify-content-end gap-2 flex-wrap">
+                                <a href="{{ url_for('index') }}#product-{{ product.id }}" class="btn-view">
+                                    <i class="bi bi-eye"></i> Xem
+                                </a>
+                                <form method="POST" action="{{ url_for('delete_product', id=product.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-box-seam"></i>
+            <h4>Chưa có sản phẩm nào</h4>
+            <p class="text-muted">Hãy bắt đầu bằng cách thêm sản phẩm đầu tiên</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

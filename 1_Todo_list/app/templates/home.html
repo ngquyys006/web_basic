@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>My Todo List</h1>
+    
+    <form method="POST" action="{{ url_for('add_task') }}" class="add-form">
+        <input type="text" name="title" placeholder="What needs to be done?" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task-item {% if task.completed %}completed{% endif %}">
+                <form method="POST" action="{{ url_for('status_task', id=task.id) }}" class="toggle-form">
+                    <button type="submit" class="toggle-btn" title="Toggle status">
+                        {% if task.completed %}&#10003;{% else %}&#9711;{% endif %}
+                    </button>
+                </form>
+                
+                <span class="task-title">{{ task.title }}</span>
+                
+                <form method="POST" action="{{ url_for('delete_task', id=task.id) }}" style="margin: 0;">
+                    <button type="submit" class="delete-btn" title="Delete Task" style="background: none; border: none; cursor: pointer;">&#10007;</button>
+                </form>
+            </li>
+        {% else %}
+            <li class="empty-state">No tasks found. Start adding some!</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

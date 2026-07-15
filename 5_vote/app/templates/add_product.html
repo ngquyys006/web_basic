@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}Thêm sản phẩm - VoteMaster{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 560px;">
+        <div class="icon-wrapper">
+            <i class="bi bi-plus-circle"></i>
+        </div>
+        <h2>Thêm sản phẩm mới</h2>
+        <p class="subtitle">Nhập tên sản phẩm để thêm vào hệ thống</p>
+
+        <form method="POST" action="{{ url_for('add_product') }}">
+            <div class="form-group">
+                <label for="name">Tên sản phẩm</label>
+                <div class="input-group-custom">
+                    <i class="bi bi-box-seam"></i>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Nhập tên sản phẩm..." 
+                        required 
+                        autofocus
+                        minlength="2"
+                        maxlength="100"
+                    >
+                </div>
+                <div class="input-hint">
+                    <i class="bi bi-info-circle"></i> Tên sản phẩm phải có ít nhất 2 ký tự
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-gradient btn-submit">
+                <i class="bi bi-check-circle"></i> Thêm sản phẩm
+            </button>
+        </form>
+
+        <div class="auth-link">
+            <i class="bi bi-arrow-left"></i> <a href="{{ url_for('admin') }}">Quay lại quản trị</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
